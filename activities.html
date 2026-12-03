@@ -1,0 +1,166 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citi Gym - Activities</title>
+    <link rel="stylesheet" href="main.css" />
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <h1>Citi Gym</h1>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="activities.html">Activities</a></li>
+                <li><a href="training.html">Training</a></li>
+                <li><a href="news.events.html">News & Events</a></li>
+                <li><a href="offers.html">Special Offers</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="activity">
+            <h3>Our Activities</h3>
+            <p>Choose an activity that suits your goals.</p>
+
+            <label for="category">Category:</label>
+            <select id="category" onchange="filterActivities()">
+                <option value="all">All</option>
+                <option value="cardio">Cardio</option>
+                <option value="strength">Strength</option>
+                <option value="mind">Mind & Body</option>
+                <option value="independent">Independent Training</option>
+            </select>
+
+            <label for="duration">Duration:</label>
+            <select id="duration" onchange="filterActivities()">
+                <option value="all">All</option>
+                <option value="30">30 mins</option>
+                <option value="45">45 mins</option>
+                <option value="60">60 mins</option>
+            </select>
+
+            <label for="difficulty">Difficulty:</label>
+            <select id="difficulty" onchange="filterActivities()">
+                <option value="all">All</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+            </select>
+        </div>
+
+        <div id="hiit" class="activity">
+            <h3>High-Intensity Interval Training (HIIT)</h3>
+            <p>Fast cardio and bodyweight workouts to burn calories and build fitness.</p>
+            <p>Duration: 30 mins | Difficulty: Advanced | Price: £8 (or free with membership)</p>
+        </div>
+
+        <div id="spin" class="activity">
+            <h3>Indoor Cycling (Spin)</h3>
+            <p>Stationary bike workout with sprints and climbs to music.</p>
+            <p>Duration: 45 mins | Difficulty: Intermediate | Price: £8 (or free with membership)</p>
+        </div>
+
+        <div id="strength" class="activity">
+            <h3>Group Strength & Functional Training</h3>
+            <p>Strength workout using weights and everyday movements.</p>
+            <p>Duration: 45 mins | Difficulty: Intermediate | Price: £9 (or free with membership)</p>
+        </div>
+
+        <div id="yoga" class="activity">
+            <h3>Mind & Body Classes (Yoga/Pilates)</h3>
+            <p>Stretching, balance, core strength, and relaxation.</p>
+            <p>Duration: 60 mins | Difficulty: Beginner | Price: £7 (or free with membership)</p>
+        </div>
+
+        <div id="independent" class="activity">
+            <h3>Independent Weight & Cardio Training</h3>
+            <p>Use gym equipment at your own pace.</p>
+            <p>Duration: 60 mins | Difficulty: Beginner | Price: £6 day pass or £25/month</p>
+        </div>
+    </div>
+</body>
+</html>
+
+<script>
+        function filterActivities() {
+            var catEl = document.getElementById("category");
+            var durEl = document.getElementById("duration");
+            var diffEl = document.getElementById("difficulty");
+
+            var cat = "all";
+            var dur = "all";
+            var diff = "all";
+
+            // @ts-ignore
+            if (catEl) { cat = catEl.value; }
+            // @ts-ignore
+            if (durEl) { dur = durEl.value; }
+            // @ts-ignore
+            if (diffEl) { diff = diffEl.value; }
+
+            var hiit = document.getElementById("hiit");
+            var spin = document.getElementById("spin");
+            var strength = document.getElementById("strength");
+            var yoga = document.getElementById("yoga");
+            var independent = document.getElementById("independent");
+
+            if (hiit) hiit.style.display = "block";
+            if (spin) spin.style.display = "block";
+            if (strength) strength.style.display = "block";
+            if (yoga) yoga.style.display = "block";
+            if (independent) independent.style.display = "block";
+
+            if (cat !== "all") {
+                if (cat !== "cardio") {
+                    if (hiit) hiit.style.display = "none";
+                    if (spin) spin.style.display = "none";
+                }
+                if (cat !== "strength") {
+                    if (strength) strength.style.display = "none";
+                }
+                if (cat !== "mind") {
+                    if (yoga) yoga.style.display = "none";
+                }
+                if (cat !== "independent") {
+                    if (independent) independent.style.display = "none";
+                }
+            }
+
+            if (dur !== "all") {
+                if (dur !== "30") {
+                    if (hiit) hiit.style.display = "none";
+                }
+                if (dur !== "45") {
+                    if (spin) spin.style.display = "none";
+                    if (strength) strength.style.display = "none";
+                }
+                if (dur !== "60") {
+                    if (yoga) yoga.style.display = "none";
+                    if (independent) independent.style.display = "none";
+                }
+            }
+
+            if (diff !== "all") {
+                if (diff !== "advanced") {
+                    if (hiit) hiit.style.display = "none";
+                }
+                if (diff !== "intermediate") {
+                    if (spin) spin.style.display = "none";
+                    if (strength) strength.style.display = "none";
+                }
+                if (diff !== "beginner") {
+                    if (yoga) yoga.style.display = "none";
+                    if (independent) independent.style.display = "none";
+                }
+            }
+        }
+</script>
